@@ -13,6 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
+<script src="moved-banner.js"></script>
 </head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#5a3d22;background:#f6f1e7">
 <div id="ld">جاري التحميل...</div>
@@ -22,7 +23,7 @@
   var KEY = 'ajd_orders_app_html';
   var cached = null;
   try { cached = localStorage.getItem(KEY); } catch (e) {}
-  var HEAD = '<title>لوحة الطلبات — أرض الأجداد</title><meta name="theme-color" content="#5a3d22"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="طلبات الأجداد"><link rel="icon" href="icon-192.png">';
+  var HEAD = '<title>لوحة الطلبات — أرض الأجداد</title><meta name="theme-color" content="#5a3d22"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="طلبات الأجداد"><link rel="icon" href="icon-192.png"><script src="moved-banner.js"><\/script>';
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   function show(h) {
     h = h.replace(/<head>/i, '<head>' + HEAD);
