@@ -16,7 +16,10 @@
     addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); W.__ajdBip = e; });
     addEventListener('appinstalled', function () { ls(KEY, null); var b = document.getElementById('ajdMoved'); if (b) b.remove(); });
   }
-  if (ls(KEY) !== '1') return;
+  // 19/12: الشريط بيتقفل نهائي بـ × أو بعد 3 أيام من أول ظهور
+  if (ls(KEY) !== '1' || ls('ajd_moved_done') === '1') return;
+  var first = +ls('ajd_moved_at') || 0; if (!first) ls('ajd_moved_at', String(Date.now()));
+  else if (Date.now() - first > 3 * 864e5) { ls(KEY, null); ls('ajd_moved_done', '1'); return; }
   try { if (sessionStorage.getItem('ajd_moved_hide')) return; } catch (e) {}
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   function render() {
@@ -28,7 +31,7 @@
       '<button id="ajdMovedGo" type="button" style="width:100%;background:#f5efe6;color:#3b2416;border:0;border-radius:10px;padding:11px;font:700 16px system-ui,sans-serif;cursor:pointer">نزّل التطبيق</button>' +
       '<div id="ajdMovedHelp" style="display:none;margin-top:10px;font-size:14px"></div>';
     document.body.appendChild(d);
-    document.getElementById('ajdMovedX').onclick = function () { d.remove(); try { sessionStorage.setItem('ajd_moved_hide', '1'); } catch (e) {} };
+    document.getElementById('ajdMovedX').onclick = function () { d.remove(); ls(KEY, null); ls('ajd_moved_done', '1'); };
     document.getElementById('ajdMovedGo').onclick = function () {
       var p = W.__ajdBip;
       if (p) { p.prompt(); p.userChoice.then(function (r) { if (r.outcome === 'accepted') { ls(KEY, null); d.remove(); } }); W.__ajdBip = null; return; }
