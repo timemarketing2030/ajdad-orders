@@ -1,49 +1,34 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الطلبات — أرض الأجداد</title>
-<meta name="theme-color" content="#5a3d22">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b2416">
+<meta name="robots" content="noindex">
+<title>الطلبات انتقلت إلى Mahal Comp</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="طلبات الأجداد">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com">
-<script src="moved-banner.js"></script>
-</head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#5a3d22;background:#f6f1e7">
-<div id="ld">جاري التحميل...</div>
+<!-- النظام القديم اتنقل لمنصة Mahal Comp يوم 27-12-2026. الكود القديم في تاريخ الريبو (كوميت d1678ed). -->
 <script>
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbzycQqfDITM0a4KSDHiHuP2ryKC9CvN80_K37oLAg5dTJHbxcgV74iccVng8dMOHS5m/exec';
-  var KEY = 'ajd_orders_app_html';
-  var cached = null;
-  try { cached = localStorage.getItem(KEY); } catch (e) {}
-  var HEAD = '<title>لوحة الطلبات — أرض الأجداد</title><meta name="theme-color" content="#5a3d22"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="طلبات الأجداد"><link rel="icon" href="icon-192.png"><script src="moved-banner.js"><\/script>';
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
-  function show(h) {
-    h = h.replace(/<head>/i, '<head>' + HEAD);
-    var go = function () { document.open(); document.write(h); document.close(); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-  }
-  var fresh = fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app' }) })
-    .then(function (r) { return r.text(); });
-  if (cached) {
-    show(cached);
-    fresh.then(function (h) {
-      if (h && h.length > 5000 && h !== cached) { try { localStorage.setItem(KEY, h); } catch (e) {} show(h); }
-    }).catch(function () {});
-  } else {
-    fresh.then(function (h) {
-      if (h && h.length > 5000) { try { localStorage.setItem(KEY, h); } catch (e) {} }
-      show(h);
-    }).catch(function () { document.getElementById('ld').textContent = 'حصلت مشكلة في التحميل، حدّث الصفحة'; });
-  }
-})();
+const TO = 'https://timemarketing2030.github.io/mahal-comp/#/ajdad/fulfillment';
+// لو الصفحة مفتوحة جوه إطار مانحوّلش جواه، والزرار بيفتح المنصة في الصفحة كلها
+if (window.top === window.self) location.replace(TO);
+// نشيل نسخة اللوحة القديمة المتخزنة على الجهاز
+try { localStorage.removeItem('ajd_orders_app_html'); } catch (e) {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5efe6;color:#2a1a10;font:17px/1.7 system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:420px}
+h1{font-size:22px;margin:0 0 8px}
+a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#7a4a1f;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>تجهيز الطلبات انتقل إلى المنصة</h1>
+<p>كل الطلبات والتجميعات موجودة هناك. ادخل بنفس إيميلك.</p>
+<a href="https://timemarketing2030.github.io/mahal-comp/#/ajdad/fulfillment" target="_top">افتح تجهيز الطلبات</a>
+</main>
 </body>
 </html>
